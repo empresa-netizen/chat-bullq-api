@@ -4,14 +4,15 @@ import axios, { AxiosInstance } from 'axios';
 
 @Injectable()
 export class ZappfyHttpClient {
-  private static readonly BASE_URL = 'https://api.zappfy.io';
+  private static readonly DEFAULT_BASE_URL = 'https://api.uazapi.com';
   private readonly logger = new Logger(ZappfyHttpClient.name);
 
   private createClient(channel: Channel): AxiosInstance {
     const config = channel.config as Record<string, any>;
+    const baseURL = (config.baseUrl as string | undefined)?.trim() || ZappfyHttpClient.DEFAULT_BASE_URL;
     return axios.create({
-      baseURL: ZappfyHttpClient.BASE_URL,
-      headers: { token: config.token },
+      baseURL,
+      headers: { token: (config.token as string)?.trim() },
       timeout: 30000,
     });
   }
