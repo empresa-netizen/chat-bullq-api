@@ -16,8 +16,8 @@ export class WhatsAppOfficialHttpClient {
   private getConfig(channel: Channel): WaOfficialConfig {
     const config = channel.config as Record<string, any>;
     return {
-      accessToken: config.accessToken,
-      phoneNumberId: config.phoneNumberId,
+      accessToken: (config.accessToken as string)?.trim(),
+      phoneNumberId: (config.phoneNumberId as string)?.trim(),
       businessAccountId: config.businessAccountId,
       apiVersion: config.apiVersion || 'v21.0',
     };
